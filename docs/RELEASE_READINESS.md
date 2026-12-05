@@ -1,6 +1,6 @@
-# Release-readiness audit — updated 18 November 2026
+# Release-readiness audit — 18 November 2026; status updated 5 December 2026
 
-**Visibility: PRIVATE. User intends to release only after the paper is formally published; no visibility change is authorized now.**
+**Visibility:** GitHub reports PUBLIC as of 5 December 2026. No visibility setting was changed in the December audit. Formal software release and rights clearance remain pending.
 
 ## Verified in the current repository
 
@@ -33,7 +33,7 @@
 - [x] Custom full-history regex scanner checked 82 reachable Git blobs and filename checker checked 26 commit snapshots; automated CI and regression tests passed.
 - [ ] Run specialist/high-entropy secrets and manual PII/source-rights review across all refs; the custom scanner alone does not provide complete clearance.
 - [ ] Await confirmed publisher metadata and DOI, then update `CITATION.cff` and create a reviewed release tag.
-- [ ] Obtain explicit authorization before changing GitHub visibility from Private to Public.
+- [ ] Confirm author/coauthor authorization and intended distribution status for the currently public repository; no visibility change performed by this audit.
 - [ ] Reconcile the camera-ready *Data and Code Availability* wording (which links to this GitHub repository) with actual public access at the time of formal proceedings publication; see [camera-ready alignment](CAMERA_READY_ALIGNMENT_2026-11-18.md).
 
 ## Distinguish two release levels
@@ -43,3 +43,7 @@ A **code-only public research artifact** can be suitable if it has a legally com
 **Allowed claim today:** archived summary metrics, executable notebooks on synthetic inputs, and independently replayed 20 checkpoint inferences on the original validation cache.
 
 **Not supported today:** exact June training environment, full raw-image reproduction, reproducible detector training, quantum hardware/advantage or demonstrated end-to-end detector mAP improvement.
+
+## December camera-ready evidence update
+
+The [5 December audit](FINAL_MANUSCRIPT_AUDIT_2026-12-05.md) matches the original Drive CSV exports and recalculates the Table 2 and Table 3 results. Table 4 stored bootstrap summary agrees with the manuscript. A [data-free verification notebook](../notebooks/VERIFY_MANUSCRIPT_RESULTS.ipynb) has been added; it is not a new training run. All licensing and raw-data reproducibility gates remain in force.

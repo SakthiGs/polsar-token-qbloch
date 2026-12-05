@@ -13,11 +13,16 @@ class DocumentationContract(unittest.TestCase):
         self.assertIn("not",readme.lower())
         self.assertIn("simulated",readme.lower())
 
-    def test_release_gate_clearly_private(self):
+    def test_release_gate_separates_visibility_from_clearance(self):
         release=(ROOT/"docs"/"RELEASE_READINESS.md").read_text(encoding="utf-8")
-        self.assertIn("PRIVATE",release)
-        self.assertIn("license",release.lower())
-        self.assertIn("raw",release.lower())
+        readme=(ROOT/"README.md").read_text(encoding="utf-8")
+        self.assertRegex(release, r"GitHub reports (PUBLIC|PRIVATE)\b")
+        self.assertIn("Formal software release and rights clearance remain pending.", release)
+        self.assertIn("- [ ] Establish author/coauthor/institutional IP-owner permission", release)
+        self.assertIn("- [ ] Verify FPSD rights", release)
+        self.assertIn("- [ ] Reconstruct the full original FPSD source-image pipeline", release)
+        self.assertIn("not currently offered as open-source licensed code", readme)
+        self.assertIn("Public visibility does not grant a software reuse license", readme)
 
 if __name__=="__main__":
     unittest.main()
